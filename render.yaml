@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: mprs-debate-app
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 20.19.0
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4.1
+      - key: APP_ACCESS_TOKEN
+        sync: false
+      - key: MAX_OUTPUT_TOKENS
+        value: "12000"
+      - key: RATE_LIMIT_PER_HOUR
+        value: "20"
